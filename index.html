@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يومية المسلم - أذكار الصباح والمساء</title>
+    <!-- تم تعديل المسار ليكون نسبي ليعمل على GitHub Pages محلياً بسهولة -->
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="header-top">
+                <div class="date-container">
+                    <span id="hijri-date"></span>
+                    <span id="gregorian-date"></span>
+                </div>
+                <button id="theme-toggle" aria-label="تبديل المظهر">
+                    <!-- سيتم إضافة الأيقونة عبر الجافاسكريبت -->
+                </button>
+            </div>
+            <h1>يومية المسلم</h1>
+            <div class="daily-progress">
+                <div class="progress-info">
+                    <span>إنجاز اليوم</span>
+                    <span id="total-progress-text">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="total-progress-bar"></div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- قسم أذكار الصباح -->
+            <section class="category-section" id="morning-section">
+                <div class="category-header" onclick="toggleSection('morning')">
+                    <h2>أذكار الصباح</h2>
+                    <div class="category-stats">
+                        <span class="category-progress-text" id="morning-progress-text">0%</span>
+                        <svg class="chevron" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                    </div>
+                </div>
+                <div class="category-progress-bar-container">
+                    <div class="category-progress-bar" id="morning-progress-bar"></div>
+                </div>
+                <div class="dhikr-list" id="morning-list"></div>
+            </section>
+
+            <!-- قسم أذكار المساء -->
+            <section class="category-section" id="evening-section">
+                <div class="category-header" onclick="toggleSection('evening')">
+                    <h2>أذكار المساء</h2>
+                    <div class="category-stats">
+                        <span class="category-progress-text" id="evening-progress-text">0%</span>
+                        <svg class="chevron" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                    </div>
+                </div>
+                <div class="category-progress-bar-container">
+                    <div class="category-progress-bar" id="evening-progress-bar"></div>
+                </div>
+                <div class="dhikr-list" id="evening-list"></div>
+            </section>
+        </main>
+
+        <footer>
+            <button id="reset-button">إعادة تعيين اليوم</button>
+        </footer>
+    </div>
+    
+    <div id="toast" class="toast"></div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
